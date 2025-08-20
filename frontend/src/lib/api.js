@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:8001';
+const API_BASE_URL = 'https://54d34e0b-b059-4486-a172-62be07f962f9.preview.emergentagent.com';
 
 // Create axios instance
 const api = axios.create({
@@ -73,7 +73,7 @@ export const clientsApi = {
 export const usersApi = {
   getAll: (realmId) => api.get(`/api/realms/${realmId}/users`),
   getById: (realmId, userId) => api.get(`/api/realms/${realmId}/users/${userId}`),
-  create: (realmId, user) => api.post(`/api/realms/${realmId}/users`, user),
+  create: (realmId, user) => api.post(`/app/realms/${realmId}/users`, user),
   update: (realmId, userId, user) => api.put(`/api/realms/${realmId}/users/${userId}`, user),
   delete: (realmId, userId) => api.delete(`/api/realms/${realmId}/users/${userId}`)
 };

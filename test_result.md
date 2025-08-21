@@ -178,16 +178,16 @@ backend:
         -comment: "RealmService and realm handlers implemented with full CRUD operations. Routes added to main.rs. Need to test once compilation completes."
 
   - task: "Client CRUD API endpoints"
-    implemented: false
-    working: false
-    file: ""
+    implemented: true
+    working: "NA"
+    file: "backend/src/services.rs, backend/src/handlers/clients.rs, backend/src/main.rs"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
-        -working: false
+        -working: "NA"
         -agent: "main"
-        -comment: "Not implemented yet - OAuth2 client management needed"
+        -comment: "ClientService implemented with OAuth2 client management including client secret generation. Client handlers and routes added. Need to test once compilation completes."
 
   - task: "User CRUD API endpoints"
     implemented: true

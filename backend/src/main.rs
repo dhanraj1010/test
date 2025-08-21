@@ -3,6 +3,7 @@ mod database;
 mod models;
 mod auth;
 mod services;
+mod handlers;
 
 use axum::{
     routing::{get, post},

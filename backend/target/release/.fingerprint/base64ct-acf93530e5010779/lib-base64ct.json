@@ -1,0 +1,1 @@
+{"rustc":15541343239192488793,"features":"[\"alloc\"]","declared_features":"[\"alloc\", \"std\"]","target":15548948006327107948,"profile":2040997289075261528,"path":6114767201638028857,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"release/.fingerprint/base64ct-acf93530e5010779/dep-lib-base64ct","checksum":false}}],"rustflags":[],"config":2069994364910194474,"compile_kind":0}

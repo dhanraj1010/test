@@ -52,7 +52,55 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Build our application with routes
     let app = Router::new()
         .route("/health", get(health_check))
-        .route("/api/auth/login", post(login))
+        
+        // Authentication routes
+        .route("/api/auth/login", post(auth::login))
+        .route("/api/auth/register", post(auth::register))
+        .route("/api/auth/refresh", post(auth::refresh_token))
+        .route("/api/auth/logout", post(auth::logout))
+        
+        // Realms routes  
+        .route("/api/realms", get(realms::get_realms))
+        .route("/api/realms", post(realms::create_realm))
+        .route("/api/realms/:id", get(realms::get_realm))
+        .route("/api/realms/:id", put(realms::update_realm))
+        .route("/api/realms/:id", delete(realms::delete_realm))
+        .route("/api/realms/:id/switch", post(realms::switch_realm))
+        
+        // Users routes (realm-scoped)
+        .route("/api/realms/:realm_id/users", get(users::get_users))
+        .route("/api/realms/:realm_id/users", post(users::create_user))
+        .route("/api/realms/:realm_id/users/:id", get(users::get_user))
+        .route("/api/realms/:realm_id/users/:id", put(users::update_user))
+        .route("/api/realms/:realm_id/users/:id", delete(users::delete_user))
+        
+        // Clients routes (realm-scoped)  
+        .route("/api/realms/:realm_id/clients", get(clients::get_clients))
+        .route("/api/realms/:realm_id/clients", post(clients::create_client))
+        .route("/api/realms/:realm_id/clients/:id", get(clients::get_client))
+        .route("/api/realms/:realm_id/clients/:id", put(clients::update_client))
+        .route("/api/realms/:realm_id/clients/:id", delete(clients::delete_client))
+        
+        // Roles routes (realm-scoped)
+        .route("/api/realms/:realm_id/roles", get(roles::get_roles))
+        .route("/api/realms/:realm_id/roles", post(roles::create_role))
+        .route("/api/realms/:realm_id/roles/:id", get(roles::get_role))
+        .route("/api/realms/:realm_id/roles/:id", put(roles::update_role))
+        .route("/api/realms/:realm_id/roles/:id", delete(roles::delete_role))
+        .route("/api/realms/:realm_id/users/:user_id/roles", get(roles::get_user_roles))
+        .route("/api/realms/:realm_id/users/:user_id/roles", post(roles::assign_role_to_user))
+        .route("/api/realms/:realm_id/users/:user_id/roles/:role_id", delete(roles::remove_role_from_user))
+        
+        // API Keys routes (realm-scoped)
+        .route("/api/realms/:realm_id/api-keys", get(api_keys::get_api_keys))
+        .route("/api/realms/:realm_id/api-keys", post(api_keys::create_api_key))
+        .route("/api/realms/:realm_id/api-keys/:id", get(api_keys::get_api_key))
+        .route("/api/realms/:realm_id/api-keys/:id", put(api_keys::update_api_key))
+        .route("/api/realms/:realm_id/api-keys/:id", delete(api_keys::delete_api_key))
+        
+        // Health and metrics
+        .route("/metrics", get(metrics::get_metrics))
+        
         .layer(
             tower::ServiceBuilder::new()
                 .layer(TraceLayer::new_for_http())

@@ -202,16 +202,16 @@ backend:
         -comment: "UserService implemented with secure password hashing using Argon2. User handlers and routes added. Need to test once compilation completes."
 
   - task: "Role CRUD API endpoints"
-    implemented: false
-    working: false
-    file: ""
+    implemented: true
+    working: "NA"
+    file: "backend/src/services.rs, backend/src/handlers/roles.rs, backend/src/main.rs"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
-        -working: false
+        -working: "NA"
         -agent: "main"
-        -comment: "Not implemented yet - RBAC functionality needed"
+        -comment: "RoleService implemented with user-role assignment functionality. Role handlers and routes added. Need to test once compilation completes."
 
   - task: "API Key management endpoints"
     implemented: false

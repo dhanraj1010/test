@@ -26,6 +26,7 @@ use crate::{
     database::Database,
     models::{LoginRequest, LoginResponse, UserInfo, RealmInfo, HealthResponse},
     services::RedisService,
+    handlers::*,
 };
 
 #[tokio::main]

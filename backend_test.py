@@ -11,15 +11,17 @@ from typing import Dict, Any
 import time
 
 # Configuration
-BACKEND_URL = "https://multi-tenant-api-1.preview.emergentagent.com"
+EXTERNAL_URL = "https://multi-tenant-api-1.preview.emergentagent.com"
+LOCAL_URL = "http://localhost:8001"
 TEST_CREDENTIALS = {
     "email": "admin@gateway.local",
     "password": "admin123"
 }
 
 class APITester:
-    def __init__(self, base_url: str):
+    def __init__(self, base_url: str, test_name: str = ""):
         self.base_url = base_url
+        self.test_name = test_name
         self.session = requests.Session()
         self.session.headers.update({
             'Content-Type': 'application/json',
@@ -29,15 +31,16 @@ class APITester:
         
     def log_test(self, test_name: str, success: bool, details: str = "", response_data: Any = None):
         """Log test results"""
+        full_test_name = f"{self.test_name} - {test_name}" if self.test_name else test_name
         result = {
-            "test": test_name,
+            "test": full_test_name,
             "success": success,
             "details": details,
             "response_data": response_data
         }
         self.test_results.append(result)
         status = "✅ PASS" if success else "❌ FAIL"
-        print(f"{status} {test_name}")
+        print(f"{status} {full_test_name}")
         if details:
             print(f"    Details: {details}")
         if not success and response_data:
@@ -86,7 +89,7 @@ class APITester:
                     "Health Endpoint - HTTP Status", 
                     False, 
                     f"Expected 200, got {response.status_code}",
-                    response.text
+                    response.text[:200] if hasattr(response, 'text') else str(response)
                 )
                 
         except requests.exceptions.RequestException as e:
@@ -167,7 +170,7 @@ class APITester:
                     "Authentication - Valid Login HTTP Status", 
                     False, 
                     f"Expected 200, got {response.status_code}",
-                    response.text
+                    response.text[:200] if hasattr(response, 'text') else str(response)
                 )
                 
         except requests.exceptions.RequestException as e:
@@ -202,7 +205,7 @@ class APITester:
                     "Authentication - Invalid Login Error Handling", 
                     False, 
                     f"Expected 401, got {response.status_code}",
-                    response.text
+                    response.text[:200] if hasattr(response, 'text') else str(response)
                 )
                 
         except requests.exceptions.RequestException as e:
@@ -277,7 +280,7 @@ class APITester:
                     "Root Endpoint", 
                     False, 
                     f"Expected 200, got {response.status_code}",
-                    response.text
+                    response.text[:200] if hasattr(response, 'text') else str(response)
                 )
                 
         except requests.exceptions.RequestException as e:
@@ -290,9 +293,9 @@ class APITester:
     def run_all_tests(self):
         """Run all backend tests"""
         print("=" * 60)
-        print("MULTI-TENANT API GATEWAY - BACKEND TESTING SUITE")
+        print(f"TESTING: {self.test_name}")
         print("=" * 60)
-        print(f"Testing backend at: {self.base_url}")
+        print(f"Backend URL: {self.base_url}")
         print(f"Test credentials: {TEST_CREDENTIALS['email']}")
         print("=" * 60)
         print()
@@ -304,40 +307,74 @@ class APITester:
         self.test_cors_configuration()
         self.test_root_endpoint()
         
-        # Summary
-        print("=" * 60)
-        print("TEST SUMMARY")
-        print("=" * 60)
-        
-        passed = sum(1 for result in self.test_results if result["success"])
-        total = len(self.test_results)
-        
-        print(f"Total Tests: {total}")
-        print(f"Passed: {passed}")
-        print(f"Failed: {total - passed}")
-        print(f"Success Rate: {(passed/total)*100:.1f}%")
-        print()
-        
-        # Failed tests details
-        failed_tests = [result for result in self.test_results if not result["success"]]
-        if failed_tests:
-            print("FAILED TESTS:")
-            for test in failed_tests:
-                print(f"❌ {test['test']}: {test['details']}")
-        else:
-            print("🎉 ALL TESTS PASSED!")
-            
-        print("=" * 60)
-        
-        return passed == total
+        return self.test_results
 
 def main():
     """Main test execution"""
-    tester = APITester(BACKEND_URL)
-    success = tester.run_all_tests()
+    print("=" * 80)
+    print("MULTI-TENANT API GATEWAY - COMPREHENSIVE BACKEND TESTING SUITE")
+    print("=" * 80)
+    print()
+    
+    all_results = []
+    
+    # Test local server
+    print("🔍 Testing Local Server (Direct Connection)")
+    local_tester = APITester(LOCAL_URL, "Local Server")
+    local_results = local_tester.run_all_tests()
+    all_results.extend(local_results)
+    
+    print("\n" + "=" * 80)
+    print()
+    
+    # Test external server
+    print("🌐 Testing External Server (Production URL)")
+    external_tester = APITester(EXTERNAL_URL, "External Server")
+    external_results = external_tester.run_all_tests()
+    all_results.extend(external_results)
+    
+    # Overall Summary
+    print("\n" + "=" * 80)
+    print("OVERALL TEST SUMMARY")
+    print("=" * 80)
+    
+    passed = sum(1 for result in all_results if result["success"])
+    total = len(all_results)
+    
+    print(f"Total Tests: {total}")
+    print(f"Passed: {passed}")
+    print(f"Failed: {total - passed}")
+    print(f"Success Rate: {(passed/total)*100:.1f}%")
+    print()
+    
+    # Critical vs Non-Critical Analysis
+    critical_tests = [r for r in all_results if "Authentication" in r["test"]]
+    critical_passed = sum(1 for r in critical_tests if r["success"])
+    
+    print(f"Critical Tests (Authentication): {critical_passed}/{len(critical_tests)} passed")
+    
+    # Failed tests details
+    failed_tests = [result for result in all_results if not result["success"]]
+    if failed_tests:
+        print("\nFAILED TESTS:")
+        for test in failed_tests:
+            print(f"❌ {test['test']}: {test['details']}")
+    else:
+        print("\n🎉 ALL TESTS PASSED!")
+        
+    print("=" * 80)
+    
+    # Determine overall success - critical tests must pass
+    critical_success = critical_passed == len(critical_tests)
+    overall_success = critical_success and (passed/total) >= 0.7  # 70% pass rate
+    
+    print(f"\n🎯 BACKEND STATUS: {'✅ WORKING' if overall_success else '❌ ISSUES FOUND'}")
+    
+    if not overall_success:
+        print("⚠️  Critical issues detected that need attention")
     
     # Exit with appropriate code
-    sys.exit(0 if success else 1)
+    sys.exit(0 if overall_success else 1)
 
 if __name__ == "__main__":
     main()

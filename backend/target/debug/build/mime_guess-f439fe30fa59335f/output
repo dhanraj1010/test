@@ -1,0 +1,1 @@
+cargo:rustc-env=MIME_TYPES_GENERATED_PATH=/app/backend/target/debug/build/mime_guess-f439fe30fa59335f/out/mime_types_generated.rs

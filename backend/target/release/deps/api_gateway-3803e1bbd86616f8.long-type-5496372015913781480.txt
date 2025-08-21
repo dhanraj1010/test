@@ -1,0 +1,2 @@
+fn(Extension<database::Database>, axum::Json<models::CreateRealmRequest>) -> impl futures::Future<Output = Result<axum::Json<Realm>, hyper::StatusCode>> {create_realm}
+fn(Extension<database::Database>, axum::Json<models::CreateRealmRequest>) -> impl futures::Future<Output = Result<axum::Json<Realm>, hyper::StatusCode>> {create_realm}: Handler<_, _>

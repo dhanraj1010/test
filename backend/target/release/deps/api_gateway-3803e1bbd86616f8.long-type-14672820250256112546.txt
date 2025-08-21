@@ -1,0 +1,2 @@
+fn(axum::extract::Path<Uuid>, Extension<database::Database>) -> impl futures::Future<Output = Result<axum::Json<Vec<database::Client>>, hyper::StatusCode>> {get_clients}
+fn(axum::extract::Path<Uuid>, Extension<database::Database>) -> impl futures::Future<Output = Result<axum::Json<Vec<database::Client>>, hyper::StatusCode>> {get_clients}: Handler<_, _>

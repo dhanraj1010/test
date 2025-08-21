@@ -1,0 +1,2 @@
+fn(axum::extract::Path<(Uuid, Uuid)>, Extension<database::Database>) -> impl futures::Future<Output = Result<axum::Json<ApiKey>, hyper::StatusCode>> {get_api_key}
+fn(axum::extract::Path<(Uuid, Uuid)>, Extension<database::Database>) -> impl futures::Future<Output = Result<axum::Json<ApiKey>, hyper::StatusCode>> {get_api_key}: Handler<_, _>

@@ -1,0 +1,2 @@
+fn(axum::extract::Path<(Uuid, Uuid)>, Extension<database::Database>, axum::Json<models::UpdateUserRequest>) -> impl futures::Future<Output = Result<axum::Json<User>, hyper::StatusCode>> {update_user}
+fn(axum::extract::Path<(Uuid, Uuid)>, Extension<database::Database>, axum::Json<models::UpdateUserRequest>) -> impl futures::Future<Output = Result<axum::Json<User>, hyper::StatusCode>> {update_user}: Handler<_, _>

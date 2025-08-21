@@ -6,7 +6,7 @@ mod services;
 mod handlers;
 
 use axum::{
-    routing::{get, post},
+    routing::{get, post, put, delete},
     Router,
     Extension,
     response::Json,

@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_BASE_URL = 'https://54d34e0b-b059-4486-a172-62be07f962f9.preview.emergentagent.com';
+const API_BASE_URL = 'https://multi-tenant-api-1.preview.emergentagent.com';
 
 // Create axios instance
 const api = axios.create({

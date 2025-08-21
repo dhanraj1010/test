@@ -166,16 +166,16 @@ backend:
         -comment: "Basic health check implemented"
 
   - task: "Realm CRUD API endpoints"
-    implemented: false
-    working: false
-    file: ""
+    implemented: true
+    working: "NA"
+    file: "backend/src/services.rs, backend/src/handlers/realms.rs, backend/src/main.rs"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
-        -working: false
+        -working: "NA"
         -agent: "main"
-        -comment: "Not implemented yet - core functionality needed"
+        -comment: "RealmService and realm handlers implemented with full CRUD operations. Routes added to main.rs. Need to test once compilation completes."
 
   - task: "Client CRUD API endpoints"
     implemented: false

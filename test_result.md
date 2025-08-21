@@ -214,16 +214,16 @@ backend:
         -comment: "RoleService implemented with user-role assignment functionality. Role handlers and routes added. Need to test once compilation completes."
 
   - task: "API Key management endpoints"
-    implemented: false
-    working: false
-    file: ""
+    implemented: true
+    working: "NA"
+    file: "backend/src/services.rs, backend/src/handlers/api_keys.rs, backend/src/main.rs"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
-        -working: false
+        -working: "NA"
         -agent: "main"
-        -comment: "Not implemented yet - API key generation and management needed"
+        -comment: "ApiKeyService implemented with secure key generation and hashing. API key handlers and routes added. Need to test once compilation completes."
 
   - task: "Rate limiting middleware"
     implemented: false
